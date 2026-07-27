@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moosa Farooq — Portfolio</title>
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --ink: #1f2a2e;
+    --ink-soft: #445055;
+    --rule: #c9c2b2;
+    --accent: #b4762e;
+    --accent-soft: #e8d9c0;
+    --focus: #2c5f6b;
+    --max-width: 780px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px);
+    background-size: 100% 2.1em;
+    background-position: 0 7.2em;
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    line-height: 1.6;
+    font-size: 1.05rem;
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 0;
+    top: -3rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.6rem 1rem;
+    z-index: 10;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+
+  .wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Header */
+  header.site-header {
+    padding: 3.2rem 0 2rem;
+    border-bottom: 3px solid var(--ink);
+    position: relative;
+  }
+
+  header.site-header .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .name {
+    font-family: "Copperplate", "Trajan Pro", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .identity {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.15rem;
+    margin: 0;
+    border-left: 3px solid var(--accent);
+    padding-left: 0.7rem;
+  }
+
+  /* Nav */
+  nav.contents {
+    margin-top: 1.4rem;
+  }
+  nav.contents ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    padding: 0;
+    margin: 0;
+  }
+  nav.contents a {
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1px solid transparent;
+  }
+  nav.contents a:hover,
+  nav.contents a:focus-visible {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  main {
+    padding-top: 1rem;
+  }
+
+  section {
+    padding: 2.6rem 0;
+  }
+
+  section + section {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+    color: var(--ink);
+  }
+
+  .about p {
+    max-width: 62ch;
+  }
+
+  /* Projects */
+  .project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .project {
+    position: relative;
+    padding: 1.1rem 1.3rem 1.2rem 1.4rem;
+    background: #fffefb;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+  }
+
+  .project h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  .project .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  /* Contact */
+  .contact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .contact li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .contact .label {
+    min-width: 5.5rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+
+  .contact a {
+    text-decoration: underline;
+  }
+
+  footer.site-footer {
+    border-top: 3px solid var(--ink);
+    padding: 1.4rem 0 2.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 0 1.1rem; }
+    header.site-header { padding: 2.2rem 0 1.6rem; }
+    section { padding: 2rem 0; }
+  }
+</style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="name">Moosa Farooq</p>
+      <p class="identity">Computer Science student turning curiosity into small, useful projects.</p>
+      <nav class="contents" aria-label="Page sections">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects &amp; Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap">
+
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <span class="section-label">01 — About</span>
+        <h2 id="about-heading">About Me</h2>
+        <p>
+          This is placeholder text. Write a short introduction here — who you are,
+          what you're studying, and what you're curious about. For example: I'm a
+          student who enjoys building things at the intersection of design and
+          logic, and I'm always looking for the next small problem worth solving.
+        </p>
+        <p>
+          Add a second paragraph if you'd like to mention your interests, the
+          tools you like working with, or what you hope to do after graduating.
+          Keep it conversational — this section is meant to sound like you.
+        </p>
+      </section>
+
+      <section id="projects" class="projects" aria-labelledby="projects-heading">
+        <span class="section-label">02 — Projects &amp; Achievements</span>
+        <h2 id="projects-heading">Projects &amp; Achievements</h2>
+        <ul class="project-list">
+          <li class="project">
+            <span class="tag">Project</span>
+            <h3>Project Title One</h3>
+            <p>
+              Placeholder description. Explain what the project does, what
+              problem it solves, and which tools or languages you used to build
+              it. Two or three sentences is usually enough to give a reader a
+              clear picture of the work and why it mattered to you.
+            </p>
+          </li>
+          <li class="project">
+            <span class="tag">Achievement</span>
+            <h3>Achievement or Award Title</h3>
+            <p>
+              Placeholder description. Mention the context — a competition, a
+              certification, a class project, or a milestone — and what made it
+              notable. Include the date or organization if it's relevant, and
+              keep the tone factual and confident.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <span class="section-label">03 — Contact</span>
+        <h2 id="contact-heading">Get in Touch</h2>
+        <ul>
+          <li>
+            <span class="label">Email</span>
+            <a href="mailto:moosa.farooq@example.com">moosa.farooq@example.com</a>
+          </li>
+          <li>
+            <span class="label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/example" target="_blank" rel="noopener noreferrer">linkedin.com/in/example</a>
+          </li>
+          <li>
+            <span class="label">GitHub</span>
+            <a href="https://github.com/example" target="_blank" rel="noopener noreferrer">github.com/example</a>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Moosa Farooq. Built with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
